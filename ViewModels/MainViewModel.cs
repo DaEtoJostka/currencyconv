@@ -11,6 +11,14 @@ public partial class MainViewModel : ObservableObject
 {
     private readonly ICbrService _cbrService;
 
+    private static readonly string[] _dateFormats = { 
+        "dd.MM.yyyy", "dd.MM.yy", 
+        "dd/MM/yyyy", "dd/MM/yy",
+        "dd MM yyyy", "dd MM yy",
+        "dd-MM-yyyy", "dd-MM-yy",
+        "yyyy-MM-dd", "d.M.yyyy", "d.M.yy"
+    };
+
     public MainViewModel(ICbrService cbrService)
     {
         _cbrService = cbrService;
@@ -33,12 +41,28 @@ public partial class MainViewModel : ObservableObject
 
     partial void OnSelectedDateChanged(DateTime value)
     {
-        // When SelectedDate changes (e.g. from Picker), update text if it doesn't match
-        // to avoid loops, check equality approximately or just format it
-        var newText = value.ToString("dd.MM.yyyy");
-        if (DateInputText != newText)
+        // When SelectedDate changes, we only update the text if the current text
+        // doesn't already parse to the same date (to avoid overwriting user's short format).
+        bool shouldUpdateText = true;
+
+        if (!string.IsNullOrWhiteSpace(DateInputText) &&
+            DateTime.TryParseExact(DateInputText, _dateFormats, 
+            System.Globalization.CultureInfo.InvariantCulture, 
+            System.Globalization.DateTimeStyles.None, out DateTime currentParsedDate))
         {
-            DateInputText = newText;
+             if (currentParsedDate.Date == value.Date)
+             {
+                 shouldUpdateText = false;
+             }
+        }
+
+        if (shouldUpdateText)
+        {
+            var newText = value.ToString("dd.MM.yyyy");
+            if (DateInputText != newText)
+            {
+                DateInputText = newText;
+            }
         }
 
         Preferences.Set("LastSelectedDate", value);
@@ -52,16 +76,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(value)) return;
 
-        // Try to parse flexible formats
-        string[] formats = { 
-            "dd.MM.yyyy", "dd.MM.yy", 
-            "dd/MM/yyyy", "dd/MM/yy",
-            "dd MM yyyy", "dd MM yy",
-            "dd-MM-yyyy", "dd-MM-yy",
-            "yyyy-MM-dd", "d.M.yyyy", "d.M.yy"
-        };
-
-        if (DateTime.TryParseExact(value, formats, 
+        if (DateTime.TryParseExact(value, _dateFormats, 
             System.Globalization.CultureInfo.InvariantCulture, 
             System.Globalization.DateTimeStyles.None, out DateTime validDate))
         {

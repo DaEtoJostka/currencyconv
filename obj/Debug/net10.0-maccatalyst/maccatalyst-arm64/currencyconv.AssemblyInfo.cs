@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("currencyconv")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+f5ea42319ea1b070c7a3ee8bcc62de3e54b349e9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+0c5068307062903704ae316ea0d98ef0de973dba")]
 [assembly: System.Reflection.AssemblyProductAttribute("currencyconv")]
 [assembly: System.Reflection.AssemblyTitleAttribute("currencyconv")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
