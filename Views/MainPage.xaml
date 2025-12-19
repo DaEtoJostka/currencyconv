@@ -5,73 +5,85 @@
              xmlns:models="clr-namespace:currencyconv.Models"
              x:Class="currencyconv.Views.MainPage"
              x:DataType="vm:MainViewModel"
-             BackgroundColor="#FFFFFF"
+             BackgroundColor="{StaticResource PageBackground}"
              Title="Currency Converter">
 
-    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="20">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="30">
         
         <!-- Header / Date Selection -->
         <VerticalStackLayout Grid.Row="0" Spacing="5">
             <Label Text="Exchange Date" 
-                   TextColor="#757575" 
-                   FontSize="12"/>
-            <DatePicker Date="{Binding SelectedDate}"
-                        Format="dd MMMM yyyy"
-                        TextColor="#2F2F2F"
-                        BackgroundColor="Transparent"/>
+                   TextColor="{StaticResource SecondaryText}" 
+                   FontSize="12"
+                   FontAttributes="Bold"/>
+            <Border Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="10,0">
+                <DatePicker Date="{Binding SelectedDate}"
+                            Format="dd MMMM yyyy"
+                            TextColor="{StaticResource PrimaryText}"
+                            BackgroundColor="Transparent"/>
+            </Border>
             <Label Text="{Binding ActualDateMessage}"
-                   TextColor="#757575"
+                   TextColor="{StaticResource SecondaryText}"
                    FontSize="10"
-                   HorizontalOptions="Start"/>
+                   Margin="0,5,0,0"/>
         </VerticalStackLayout>
 
         <!-- Conversion Area -->
-        <VerticalStackLayout Grid.Row="1" Spacing="20">
+        <VerticalStackLayout Grid.Row="1" Spacing="25">
             
             <!-- From -->
-            <VerticalStackLayout Spacing="5">
-                <Label Text="From" TextColor="#757575" FontSize="12"/>
-                <Border Stroke="#2F2F2F" StrokeThickness="1" StrokeShape="Rectangle">
-                    <Grid ColumnDefinitions="*, Auto">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="From" TextColor="{StaticResource SecondaryText}" FontSize="12" FontAttributes="Bold"/>
+                
+                <Grid ColumnDefinitions="*, 1.5*" ColumnSpacing="15">
+                     <!-- Amount -->
+                    <Border Grid.Column="0" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="10,0" HeightRequest="50">
                         <Entry Text="{Binding Amount}"
                                Keyboard="Numeric"
-                               TextColor="#2F2F2F"
-                               BackgroundColor="Transparent"
-                               Grid.Column="0"
-                               Margin="10,0"/>
+                               TextColor="{StaticResource PrimaryText}"
+                               Placeholder="0.00"
+                               VerticalOptions="Center"
+                               BackgroundColor="Transparent"/>
+                    </Border>
+                    
+                    <!-- Currency -->
+                    <Border Grid.Column="1" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="5,0" HeightRequest="50">
                         <Picker ItemsSource="{Binding Currencies}"
                                 SelectedItem="{Binding SourceCurrency}"
                                 ItemDisplayBinding="{Binding DisplayName}"
-                                TextColor="#2F2F2F"
-                                Title="Currency"
-                                Grid.Column="1"
-                                WidthRequest="100"
+                                TextColor="{StaticResource PrimaryText}"
+                                Title="Select Currency"
+                                VerticalOptions="Center"
                                 BackgroundColor="Transparent"/>
-                    </Grid>
-                </Border>
+                    </Border>
+                </Grid>
             </VerticalStackLayout>
 
             <!-- To -->
-            <VerticalStackLayout Spacing="5">
-                <Label Text="To" TextColor="#757575" FontSize="12"/>
-                <Border Stroke="#2F2F2F" StrokeThickness="1" StrokeShape="Rectangle">
-                    <Grid ColumnDefinitions="*, Auto">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="To" TextColor="{StaticResource SecondaryText}" FontSize="12" FontAttributes="Bold"/>
+                
+                <Grid ColumnDefinitions="*, 1.5*" ColumnSpacing="15">
+                    <!-- Result (Read Only) -->
+                    <Border Grid.Column="0" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="10,0" HeightRequest="50" BackgroundColor="#FAFAFA">
                         <Label Text="{Binding TargetAmount, StringFormat='{0:F2}'}"
-                               TextColor="#2F2F2F"
-                               BackgroundColor="Transparent"
-                               Grid.Column="0"
+                               TextColor="{StaticResource PrimaryText}"
                                VerticalOptions="Center"
-                               Margin="10,0"/>
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                    </Border>
+
+                    <!-- Currency -->
+                    <Border Grid.Column="1" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="5,0" HeightRequest="50">
                         <Picker ItemsSource="{Binding Currencies}"
                                 SelectedItem="{Binding TargetCurrency}"
                                 ItemDisplayBinding="{Binding DisplayName}"
-                                TextColor="#2F2F2F"
-                                Title="Currency"
-                                Grid.Column="1"
-                                WidthRequest="100"
+                                TextColor="{StaticResource PrimaryText}"
+                                Title="Select Currency"
+                                VerticalOptions="Center"
                                 BackgroundColor="Transparent"/>
-                    </Grid>
-                </Border>
+                    </Border>
+                </Grid>
             </VerticalStackLayout>
 
         </VerticalStackLayout>
