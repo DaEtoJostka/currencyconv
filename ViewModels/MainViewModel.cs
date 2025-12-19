@@ -15,6 +15,7 @@ public partial class MainViewModel : ObservableObject
     {
         _cbrService = cbrService;
         SelectedDate = DateTime.Today; // Default
+        DateInputText = SelectedDate.ToString("dd.MM.yyyy");
         
         // Restore Last Input
         if (decimal.TryParse(Preferences.Get("LastInputValue", "1"), out decimal lastVal))
@@ -29,6 +30,47 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private DateTime _selectedDate;
+
+    partial void OnSelectedDateChanged(DateTime value)
+    {
+        // When SelectedDate changes (e.g. from Picker), update text if it doesn't match
+        // to avoid loops, check equality approximately or just format it
+        var newText = value.ToString("dd.MM.yyyy");
+        if (DateInputText != newText)
+        {
+            DateInputText = newText;
+        }
+
+        Preferences.Set("LastSelectedDate", value);
+        LoadDataCommand.ExecuteAsync(null);
+    }
+
+    [ObservableProperty]
+    private string _dateInputText;
+
+    partial void OnDateInputTextChanged(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return;
+
+        // Try to parse flexible formats
+        string[] formats = { 
+            "dd.MM.yyyy", "dd.MM.yy", 
+            "dd/MM/yyyy", "dd/MM/yy",
+            "dd MM yyyy", "dd MM yy",
+            "dd-MM-yyyy", "dd-MM-yy",
+            "yyyy-MM-dd", "d.M.yyyy", "d.M.yy"
+        };
+
+        if (DateTime.TryParseExact(value, formats, 
+            System.Globalization.CultureInfo.InvariantCulture, 
+            System.Globalization.DateTimeStyles.None, out DateTime validDate))
+        {
+            if (SelectedDate.Date != validDate.Date)
+            {
+                SelectedDate = validDate;
+            }
+        }
+    }
 
     [ObservableProperty]
     private string _actualDateMessage = "Select a date";
@@ -125,11 +167,7 @@ public partial class MainViewModel : ObservableObject
         return valueInRub / targetRate;
     }
 
-    partial void OnSelectedDateChanged(DateTime value)
-    {
-        Preferences.Set("LastSelectedDate", value);
-        LoadDataCommand.ExecuteAsync(null);
-    }
+    /* Partial method moved to property definition area */
 
     partial void OnAmountChanged(decimal value)
     {

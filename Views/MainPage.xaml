@@ -8,50 +8,97 @@
              BackgroundColor="{StaticResource PageBackground}"
              Title="Currency Converter">
 
-    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="30">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="24" RowSpacing="40">
         
         <!-- Header / Date Selection -->
-        <VerticalStackLayout Grid.Row="0" Spacing="5">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
             <Label Text="Exchange Date" 
                    TextColor="{StaticResource SecondaryText}" 
-                   FontSize="12"
+                   FontSize="18"
                    FontAttributes="Bold"/>
-            <Border Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="10,0">
-                <DatePicker Date="{Binding SelectedDate}"
-                            Format="dd MMMM yyyy"
+            
+            <!-- Custom Date Display: Manual Entry + Calendar Icon -->
+            <Border Stroke="{StaticResource AccentBorder}" 
+                    StrokeThickness="1" 
+                    Padding="14,0"
+                    BackgroundColor="#F8F8F8"
+                    HeightRequest="60">
+                <Grid ColumnDefinitions="*, 50">
+                    <!-- Manual Date Entry -->
+                    <Entry Text="{Binding DateInputText}"
+                           Placeholder="dd.mm.yyyy"
+                           TextColor="{StaticResource PrimaryText}"
+                           FontSize="20"
+                           FontFamily="OpenSansRegular"
+                           Keyboard="Numeric"
+                           VerticalOptions="Center"
+                           BackgroundColor="Transparent"/>
+                    
+                    <!-- Calendar Icon Button -->
+                    <Button Grid.Column="1"
+                            Text="📅"
+                            FontFamily="Arial"
+                            FontSize="24"
                             TextColor="{StaticResource PrimaryText}"
-                            BackgroundColor="Transparent"/>
+                            BackgroundColor="Transparent"
+                            BorderWidth="0"
+                            Padding="0"
+                            Clicked="OnDateIconClicked"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center"/>
+
+                    <!-- Hidden DatePicker for actual selection -->
+                    <DatePicker x:Name="HiddenDatePicker"
+                                Date="{Binding SelectedDate}"
+                                IsVisible="False"/>
+                </Grid>
             </Border>
+            
             <Label Text="{Binding ActualDateMessage}"
                    TextColor="{StaticResource SecondaryText}"
-                   FontSize="10"
-                   Margin="0,5,0,0"/>
+                   FontSize="16"
+                   Margin="0,8,0,0"/>
         </VerticalStackLayout>
 
         <!-- Conversion Area -->
-        <VerticalStackLayout Grid.Row="1" Spacing="25">
+        <VerticalStackLayout Grid.Row="1" Spacing="32">
             
             <!-- From -->
-            <VerticalStackLayout Spacing="8">
-                <Label Text="From" TextColor="{StaticResource SecondaryText}" FontSize="12" FontAttributes="Bold"/>
+            <VerticalStackLayout Spacing="12">
+                <Label Text="From" 
+                       TextColor="{StaticResource SecondaryText}" 
+                       FontSize="18" 
+                       FontAttributes="Bold"/>
                 
-                <Grid ColumnDefinitions="*, 1.5*" ColumnSpacing="15">
+                <Grid ColumnDefinitions="*, 1.5*" ColumnSpacing="16">
                      <!-- Amount -->
-                    <Border Grid.Column="0" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="10,0" HeightRequest="50">
+                    <Border Grid.Column="0" 
+                            Stroke="{StaticResource AccentBorder}" 
+                            StrokeThickness="1" 
+                            Padding="14,0" 
+                            HeightRequest="60"
+                            BackgroundColor="#F8F8F8">
                         <Entry Text="{Binding Amount}"
                                Keyboard="Numeric"
                                TextColor="{StaticResource PrimaryText}"
+                               FontSize="22"
                                Placeholder="0.00"
                                VerticalOptions="Center"
                                BackgroundColor="Transparent"/>
                     </Border>
                     
                     <!-- Currency -->
-                    <Border Grid.Column="1" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="5,0" HeightRequest="50">
+                    <Border Grid.Column="1" 
+                            Stroke="{StaticResource AccentBorder}" 
+                            StrokeThickness="1" 
+                            Padding="10,0" 
+                            HeightRequest="60"
+                            BackgroundColor="#F8F8F8">
                         <Picker ItemsSource="{Binding Currencies}"
                                 SelectedItem="{Binding SourceCurrency}"
                                 ItemDisplayBinding="{Binding DisplayName}"
                                 TextColor="{StaticResource PrimaryText}"
+                                FontSize="18"
                                 Title="Select Currency"
                                 VerticalOptions="Center"
                                 BackgroundColor="Transparent"/>
@@ -60,25 +107,39 @@
             </VerticalStackLayout>
 
             <!-- To -->
-            <VerticalStackLayout Spacing="8">
-                <Label Text="To" TextColor="{StaticResource SecondaryText}" FontSize="12" FontAttributes="Bold"/>
+            <VerticalStackLayout Spacing="12">
+                <Label Text="To" 
+                       TextColor="{StaticResource SecondaryText}" 
+                       FontSize="18" 
+                       FontAttributes="Bold"/>
                 
-                <Grid ColumnDefinitions="*, 1.5*" ColumnSpacing="15">
+                <Grid ColumnDefinitions="*, 1.5*" ColumnSpacing="16">
                     <!-- Result (Read Only) -->
-                    <Border Grid.Column="0" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="10,0" HeightRequest="50" BackgroundColor="#FAFAFA">
+                    <Border Grid.Column="0" 
+                            Stroke="{StaticResource AccentBorder}" 
+                            StrokeThickness="1" 
+                            Padding="14,0" 
+                            HeightRequest="60" 
+                            BackgroundColor="#EFEFEF">
                         <Label Text="{Binding TargetAmount, StringFormat='{0:F2}'}"
                                TextColor="{StaticResource PrimaryText}"
                                VerticalOptions="Center"
-                               FontSize="16"
+                               FontSize="22"
                                FontAttributes="Bold"/>
                     </Border>
 
                     <!-- Currency -->
-                    <Border Grid.Column="1" Stroke="{StaticResource AccentBorder}" StrokeThickness="1" Padding="5,0" HeightRequest="50">
+                    <Border Grid.Column="1" 
+                            Stroke="{StaticResource AccentBorder}" 
+                            StrokeThickness="1" 
+                            Padding="10,0" 
+                            HeightRequest="60"
+                            BackgroundColor="#F8F8F8">
                         <Picker ItemsSource="{Binding Currencies}"
                                 SelectedItem="{Binding TargetCurrency}"
                                 ItemDisplayBinding="{Binding DisplayName}"
                                 TextColor="{StaticResource PrimaryText}"
+                                FontSize="18"
                                 Title="Select Currency"
                                 VerticalOptions="Center"
                                 BackgroundColor="Transparent"/>
