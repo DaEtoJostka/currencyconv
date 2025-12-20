@@ -22,10 +22,10 @@ public partial class MainViewModel : ObservableObject
     public MainViewModel(ICbrService cbrService)
     {
         _cbrService = cbrService;
-        SelectedDate = DateTime.Today; // Default
+        SelectedDate = DateTime.Today; // По умолчанию
         DateInputText = SelectedDate.ToString("dd.MM.yyyy");
         
-        // Restore Last Input
+        // Восстановление последнего ввода
         if (decimal.TryParse(Preferences.Get("LastInputValue", "1"), out decimal lastVal))
         {
             Amount = lastVal;
@@ -41,8 +41,8 @@ public partial class MainViewModel : ObservableObject
 
     partial void OnSelectedDateChanged(DateTime value)
     {
-        // When SelectedDate changes, we only update the text if the current text
-        // doesn't already parse to the same date (to avoid overwriting user's short format).
+        // При изменении SelectedDate мы обновляем текст только в том случае, если текущий текст
+        // не соответствует той же дате (чтобы не перезаписывать краткий формат пользователя).
         bool shouldUpdateText = true;
 
         if (!string.IsNullOrWhiteSpace(DateInputText) &&
@@ -88,7 +88,7 @@ public partial class MainViewModel : ObservableObject
     }
 
     [ObservableProperty]
-    private string _actualDateMessage = "Select a date";
+    private string _actualDateMessage = "Выберите дату";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TargetAmount))]
@@ -116,24 +116,24 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task LoadDataAsync()
     {
-        // Check preferences for date only on first load if needed, but spec says "LastSelectedDate"
-        // Let's assume we load the date from prefs if it's the initialization, but here we just use SelectedDate.
+        // Проверка предпочтений по дате только при первой загрузке, но спецификация говорит "LastSelectedDate"
+        // Предположим, что мы загружаем дату из настроек при инициализации, а здесь просто используем SelectedDate.
         
-        // Actually, let's load preferences in init if not loaded.
+        // На самом деле, загрузим настройки в init, если они не загружены.
         
         var data = await _cbrService.GetRatesAsync(SelectedDate);
         if (data == null)
         {
-            ActualDateMessage = "Failed to load data";
+            ActualDateMessage = "Ошибка загрузки данных";
             return;
         }
 
         ActualDateMessage = $"Курс на {data.Date:dd.MM.yyyy}";
 
-        // Map to Currency list
+        // Преобразование в список валют
         var list = new List<Currency>();
         
-        // Add RUB manually as base
+        // Добавление RUB вручную в качестве базовой валюты
         list.Add(new Currency 
         { 
             CharCode = "RUB", 
@@ -170,8 +170,8 @@ public partial class MainViewModel : ObservableObject
 
     private decimal CalculateConversion(decimal amount, Currency source, Currency target)
     {
-        // ValueInRUB = Amount * (Value / Nominal)
-        // Result = ValueInRUB / (TargetValue / TargetNominal)
+        // Значение_в_RUB = Сумма * (Значение / Номинал)
+        // Результат = Значение_в_RUB / (Целевое_Значение / Целевой_Номинал)
 
         if (source == null || target == null) return 0;
 
@@ -182,7 +182,7 @@ public partial class MainViewModel : ObservableObject
         return valueInRub / targetRate;
     }
 
-    /* Partial method moved to property definition area */
+    /* Частичный метод перенесен в область определения свойств */
 
     partial void OnAmountChanged(decimal value)
     {
@@ -202,7 +202,7 @@ public partial class MainViewModel : ObservableObject
     public async Task InitializeAsync()
     {
         DateTime savedDate = Preferences.Get("LastSelectedDate", DateTime.Today);
-        // Avoid double triggering if it's same
+        // Избегаем двойного запуска, если дата совпадает
         if (SelectedDate != savedDate)
             SelectedDate = savedDate;
         else 

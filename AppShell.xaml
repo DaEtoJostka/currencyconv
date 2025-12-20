@@ -8,7 +8,7 @@
     Title="currencyconv">
 
     <ShellContent
-        Title="Home"
+        Title="Главная"
         ContentTemplate="{DataTemplate views:MainPage}"
         Route="MainPage" />
 

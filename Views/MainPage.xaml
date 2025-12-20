@@ -6,13 +6,13 @@
              x:Class="currencyconv.Views.MainPage"
              x:DataType="vm:MainViewModel"
              BackgroundColor="{StaticResource PageBackground}"
-             Title="Currency Converter">
+             Title="Конвертер валют">
 
     <Grid RowDefinitions="Auto,Auto,*" Padding="24" RowSpacing="40">
         
         <!-- Header / Date Selection -->
         <VerticalStackLayout Grid.Row="0" Spacing="8">
-            <Label Text="Exchange Date" 
+            <Label Text="Дата обмена" 
                    TextColor="{StaticResource SecondaryText}" 
                    FontSize="18"
                    FontAttributes="Bold"/>
@@ -67,7 +67,7 @@
             
             <!-- From -->
             <VerticalStackLayout Spacing="12">
-                <Label Text="From" 
+                <Label Text="Из" 
                        TextColor="{StaticResource SecondaryText}" 
                        FontSize="18" 
                        FontAttributes="Bold"/>
@@ -101,7 +101,7 @@
                                 ItemDisplayBinding="{Binding DisplayName}"
                                 TextColor="{StaticResource PrimaryText}"
                                 FontSize="18"
-                                Title="Select Currency"
+                                Title="Выберите валюту"
                                 VerticalOptions="Center"
                                 BackgroundColor="Transparent"/>
                     </Border>
@@ -110,7 +110,7 @@
 
             <!-- To -->
             <VerticalStackLayout Spacing="12">
-                <Label Text="To" 
+                <Label Text="В" 
                        TextColor="{StaticResource SecondaryText}" 
                        FontSize="18" 
                        FontAttributes="Bold"/>
@@ -142,7 +142,7 @@
                                 ItemDisplayBinding="{Binding DisplayName}"
                                 TextColor="{StaticResource PrimaryText}"
                                 FontSize="18"
-                                Title="Select Currency"
+                                Title="Выберите валюту"
                                 VerticalOptions="Center"
                                 BackgroundColor="Transparent"/>
                     </Border>

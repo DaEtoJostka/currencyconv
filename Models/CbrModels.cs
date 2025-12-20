@@ -51,6 +51,6 @@ public class Currency
     public int Nominal { get; set; }
     public decimal Value { get; set; }
 
-    // Helper to display in Picker
+    // Помощник для отображения в Picker
     public string DisplayName => $"{CharCode} - {Name}";
 }

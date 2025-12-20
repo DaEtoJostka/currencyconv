@@ -19,7 +19,7 @@ public class CbrService : ICbrService
 
     public async Task<CbrResponse?> GetRatesAsync(DateTime date)
     {
-        // Try to fetch data, decrementing date on failure
+        // Попытка получения данных, уменьшение даты при неудаче
         for (int i = 0; i < MaxRetries; i++)
         {
             DateTime targetDate = date.AddDays(-i);
@@ -35,7 +35,7 @@ public class CbrService : ICbrService
                     
                     if (data != null)
                     {
-                        // Cache successful fetch
+                        // Кэширование успешного получения данных
                         Preferences.Set("CachedJsonData", json);
                         return data;
                     }
@@ -43,18 +43,18 @@ public class CbrService : ICbrService
             }
             catch (Exception)
             {
-                // Network error, continue to try fallback if strictly network related, 
-                // but usually network error means we are offline.
-                // If offline, we should break and use cache.
-                // However, the spec says "Historical Fall-back: If a requested date returns no data (404 or missing)..."
-                // It separately says "Offline Simulation: Use CachedJsonData if HttpClient throws a networking exception."
+                // Сетевая ошибка, продолжаем попытки, если это строго сетевая ошибка, 
+                // но обычно сетевая ошибка означает, что мы оффлайн.
+                // Если мы оффлайн, следует прерваться и использовать кэш.
+                // Однако спецификация гласит "Исторический откат: если запрошенная дата не возвращает данных (404 или отсутствуют)..."
+                // Отдельно сказано "Симуляция оффлайн: использование CachedJsonData, если HttpClient выдает сетевое исключение."
                 
-                // So if it's a 404, we continue loop. If it's exception, we likely break to use cache.
+                // Поэтому, если это 404, продолжаем цикл. Если исключение, вероятно, прерываемся для использования кэша.
                 break;
             }
         }
 
-        // If we fail after retries or exception, try cache
+        // Если попытки не удались или возникло исключение, пробуем кэш
         string cachedJson = Preferences.Get("CachedJsonData", string.Empty);
         if (!string.IsNullOrEmpty(cachedJson))
         {
@@ -64,7 +64,7 @@ public class CbrService : ICbrService
             }
             catch
             {
-                // Cache corrupted
+                // Кэш поврежден
                 return null;
             }
         }
