@@ -41,8 +41,7 @@ public partial class MainViewModel : ObservableObject
 
     partial void OnSelectedDateChanged(DateTime value)
     {
-        // При изменении SelectedDate мы обновляем текст только в том случае, если текущий текст
-        // не соответствует той же дате (чтобы не перезаписывать краткий формат пользователя).
+
         bool shouldUpdateText = true;
 
         if (!string.IsNullOrWhiteSpace(DateInputText) &&
@@ -116,10 +115,6 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task LoadDataAsync()
     {
-        // Проверка предпочтений по дате только при первой загрузке, но спецификация говорит "LastSelectedDate"
-        // Предположим, что мы загружаем дату из настроек при инициализации, а здесь просто используем SelectedDate.
-        
-        // На самом деле, загрузим настройки в init, если они не загружены.
         
         var data = await _cbrService.GetRatesAsync(SelectedDate);
         if (data == null)
