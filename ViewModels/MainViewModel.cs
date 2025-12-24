@@ -88,7 +88,7 @@ public partial class MainViewModel : ObservableObject
     }
 
     [ObservableProperty]
-    private string _actualDateMessage = "Выберите дату";
+    private string _actualDateMessage = "Select date";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TargetAmount))]
@@ -128,7 +128,7 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
-        ActualDateMessage = $"Курс на {data.Date:dd.MM.yyyy}";
+        ActualDateMessage = $"Currency on {data.Date:dd.MM.yyyy}";
 
         // Преобразование в список валют
         var list = new List<Currency>();
